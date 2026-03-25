@@ -1,0 +1,28 @@
+{% extends "polls/base.html" %}
+
+{% block title %}Sonuçlar - {{ question.question_text }}{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2 style="margin-bottom: 24px;">{{ question.question_text }}</h2>
+
+    <div style="margin-bottom: 30px;">
+        {% for choice in question.choice_set.all %}
+            <div class="result-item">
+                <div class="result-header">
+                    <span>{{ choice.choice_text }}</span>
+                    <span class="result-votes">{{ choice.votes }} oy</span>
+                </div>
+                <div class="result-bar-bg">
+                    <div class="result-bar" style="width: {% if choice.votes > 0 %}{% widthratio choice.votes total_votes 100 %}{% else %}0{% endif %}%;"></div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+
+    <div style="display: flex; gap: 12px;">
+        <a href="{% url 'polls:detail' question.id %}" class="btn">Tekrar Oy Ver</a>
+        <a href="{% url 'polls:index' %}" class="btn btn-outline">Tüm Anketler</a>
+    </div>
+</div>
+{% endblock %}

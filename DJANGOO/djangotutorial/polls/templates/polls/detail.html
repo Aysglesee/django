@@ -1,0 +1,33 @@
+{% extends "polls/base.html" %}
+
+{% block title %}{{ question.question_text }}{% endblock %}
+
+{% block content %}
+<div class="card">
+    <form action="{% url 'polls:vote' question.id %}" method="post">
+        {% csrf_token %}
+        <fieldset style="border: none; padding: 0; margin: 0;">
+            <legend style="margin-bottom: 16px;">
+                <h2 style="margin: 0;">{{ question.question_text }}</h2>
+            </legend>
+            
+            {% if error_message %}
+                <div class="error-message">
+                    Hata: {{ error_message }}
+                </div>
+            {% endif %}
+
+            <div style="margin-bottom: 24px;">
+                {% for choice in question.choice_set.all %}
+                    <label class="choice-item" for="choice{{ forloop.counter }}">
+                        <input type="radio" name="choice" id="choice{{ forloop.counter }}" value="{{ choice.id }}">
+                        <span>{{ choice.choice_text }}</span>
+                    </label>
+                {% endfor %}
+            </div>
+            
+            <button type="submit" class="btn">Oyu Gönder</button>
+        </fieldset>
+    </form>
+</div>
+{% endblock %}

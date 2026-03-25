@@ -1,0 +1,69 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anket Hub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'polls/style.css' %}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Anket Hub</h1>
+            <nav>
+                <a href="{% url 'home' %}">Ana Sayfa</a>
+                <a href="{% url 'polls:index' %}">Anketler Listesi</a>
+                <a href="{% url 'admin:index' %}" class="nav-admin">Admin Paneli</a>
+            </nav>
+        </header>
+
+        <div class="card">
+            <h2>Hoş Geldiniz!</h2>
+            <p>Fikirlerinizi paylaşın ve diğer insanların ne düşündüğünü keşfedin. Güncel anketlere hemen katılabilirsiniz.</p>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-value">{{ question_count }}</span>
+                    <span class="stat-label">Aktif Anket</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-value">{{ choice_count }}</span>
+                    <span class="stat-label">Seçenek</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-value">{{ total_votes }}</span>
+                    <span class="stat-label">Toplam Oy</span>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 20px;">
+                <a href="{% url 'polls:index' %}" class="btn">Hemen Oy Vermeye Başla</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>En Son Eklenen Anketler</h3>
+            {% if latest_questions %}
+                <ul class="poll-list">
+                {% for question in latest_questions %}
+                    <li>
+                        <a href="{% url 'polls:detail' question.id %}">
+                            <span>{{ question.question_text }}</span>
+                            <span style="color: var(--text-muted); font-size: 14px;">{{ question.pub_date|date:"d M Y" }} &rarr;</span>
+                        </a>
+                    </li>
+                {% endfor %}
+                </ul>
+            {% else %}
+                <p>Henüz anket eklenmemiş.</p>
+            {% endif %}
+        </div>
+
+        <footer>
+            Anket Hub &copy; 2026 — Django ile geliştirildi.
+        </footer>
+    </div>
+</body>
+</html>

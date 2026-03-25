@@ -1,0 +1,25 @@
+{% extends "polls/base.html" %}
+
+{% block title %}Tüm Anketler - Anket Hub{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>Aktif Anketler</h2>
+    <p style="margin-bottom: 24px;">Aşağıdaki listelenen anketlere tıklayarak oyunuzu kullanabilir ve sonuçları görebilirsiniz.</p>
+
+    {% if latest_question_list %}
+        <ul class="poll-list">
+        {% for question in latest_question_list %}
+            <li>
+                <a href="{% url 'polls:detail' question.id %}">
+                    <span>{{ question.question_text }}</span>
+                    <span style="color: var(--primary); font-weight: 600;">Oy Ver &rarr;</span>
+                </a>
+            </li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p>Sistemde henüz anket bulunmamaktadır.</p>
+    {% endif %}
+</div>
+{% endblock %}

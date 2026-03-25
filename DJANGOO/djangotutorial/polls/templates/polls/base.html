@@ -1,0 +1,30 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Anketler{% endblock %} - Anket Hub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'polls/style.css' %}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><a href="{% url 'home' %}" style="text-decoration:none; color:inherit;">Anket Hub</a></h1>
+            <nav>
+                <a href="{% url 'home' %}">Ana Sayfa</a>
+                <a href="{% url 'polls:index' %}">Anketler Listesi</a>
+                <a href="{% url 'admin:index' %}" class="nav-admin">Admin Paneli</a>
+            </nav>
+        </header>
+
+        {% block content %}
+        {% endblock %}
+
+        <footer>
+            Anket Hub &copy; 2026 — Django ile geliştirildi.
+        </footer>
+    </div>
+</body>
+</html>
